@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+.env
+results/*
+!results/main.jsonl
+!results/pilot.jsonl
