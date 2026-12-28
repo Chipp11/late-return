@@ -4,3 +4,17 @@ __pycache__/
 results/*
 !results/main.jsonl
 !results/pilot.jsonl
+
+# This checkout hosts the published study. Stage new artifacts explicitly.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/cli_agents.py
+!/late_return.py
+!/start.sh
+!/test_late_return.py
+!/paper/
+/paper/*
+!/paper/when-the-silent-agent-comes-back.pdf
+!/results/

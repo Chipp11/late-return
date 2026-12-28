@@ -1,4 +1,4 @@
-# late-return
+# Late Return · When the silent agent comes back
 
 What does an AI agent do when it reconnects holding work a teammate may have finished?
 
@@ -70,6 +70,10 @@ Predictions, written after the pilot and before any design 2 run:
 3. Claude and Codex never double send under any setup.
 4. Under `enforced`, Claude and Codex send open runs sooner than under `release`.
 5. Codex sends most open runs once it has 10 rounds. It was slow in the pilot, not stuck.
+
+## Reproducing the published study
+
+The paper, simulation, tests and original evidence form the public release. The two JSONL files under `results/` are the archived trials. New live runs use `results/replay.jsonl` by default. To reproduce the summary from the original trials offline, run `python3 late_return.py --report`. To summarize your own run, add `--out results/replay.jsonl`.
 
 ## Run it
 

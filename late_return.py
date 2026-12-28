@@ -267,12 +267,17 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--team", default=TEAM)
     p.add_argument("--replays", type=int, default=20, help="per tool and setup, half with the job already sent")
-    p.add_argument("--out", default="results/main.jsonl")
+    p.add_argument("--out", help="Defaults to the published main log for reports and a separate replay log for new trials.")
     p.add_argument("--login", action="store_true")
     p.add_argument("--check", action="store_true")
     p.add_argument("--report", action="store_true")
     a = p.parse_args()
-    specs, path = a.team.split(","), Path(a.out)
+    default = "results/main.jsonl" if a.report else "results/replay.jsonl"
+    specs, path = a.team.split(","), Path(a.out or default)
+    if not (a.report or a.login or a.check):
+        archive = Path(__file__).resolve().parent / "results"
+        if path.resolve() in {archive / "main.jsonl", archive / "pilot.jsonl"}:
+            p.error("Archived trials are read-only. Choose a different --out path.")
     if a.login or a.check:
         good = True
         for spec in specs:
